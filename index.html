@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emannuel Oliveira Pedreira — Desenvolvedor de sistemas | Portfólio</title>
+<meta name="description" content="Analista de TI e desenvolvedor em Palmas, Tocantins. Sistemas em produção para enfermagem, logística, auditoria e diretoria em saúde domiciliar, além de projetos em IA, RAG e back-end.">
+<meta property="og:title" content="Emannuel Oliveira Pedreira — Desenvolvedor de sistemas">
+<meta property="og:description" content="Oito sistemas em produção numa operação de saúde domiciliar, um TCC de chatbot com RAG e projetos em Java, C#, Flutter e Python.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/88471490?v=4">
+<meta name="theme-color" content="#0F8C86">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F8C86'/%3E%3Cpath d='M4 17h5l2.5-7 4 13 3-9 2 3h7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --paper:#EFF3F2;
+  --surface:#FFFFFF;
+  --ink:#0E1C1B;
+  --ink-soft:#3E5451;
+  --mute:#6E8582;
+  --line:#D6E0DE;
+  --line-2:#BACAC7;
+  --signal:#0F8C86;
+  --signal-bg:#E1F1EF;
+  --live:#118A63;
+  --shadow:0 1px 2px rgba(14,28,27,.05), 0 12px 28px -18px rgba(14,28,27,.35);
+
+  --display:"Bricolage Grotesque", Georgia, serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+
+  --wrap:1140px;
+  --gutter:clamp(20px, 5vw, 56px);
+  --radius:14px;
+}
+html[data-theme="noturno"]{
+  --paper:#0A1312;
+  --surface:#101C1B;
+  --ink:#E7F0EE;
+  --ink-soft:#B2C6C3;
+  --mute:#7D9793;
+  --line:#213230;
+  --line-2:#2E4441;
+  --signal:#3ABEB9;
+  --signal-bg:#123230;
+  --live:#3FD69F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -20px rgba(0,0,0,.9);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.62;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease, color .35s ease;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0}
+h2{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.03em}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+
+/* ============================================================
+   TOPO
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.topbar__in{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:500}
+.brand__mark{width:26px;height:26px;border-radius:7px;background:var(--signal);display:grid;place-items:center;flex:none}
+.brand__mark svg{width:17px;height:17px}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--ink-soft);padding:7px 11px;border-radius:8px}
+.nav a:hover{background:var(--signal-bg);color:var(--signal)}
+.toggle{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;color:var(--ink-soft);border:1px solid var(--line-2);border-radius:999px;
+  padding:7px 13px;cursor:pointer;white-space:nowrap;transition:border-color .2s, color .2s;
+}
+.toggle:hover{border-color:var(--signal);color:var(--signal)}
+@media (max-width:860px){ .nav a:not(.nav__cta){display:none} }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:clamp(56px,9vw,100px) 0 clamp(28px,4vw,44px)}
+.hero__loc{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 22px}
+.hero h1{font-size:clamp(42px,8.4vw,100px);letter-spacing:-.05em;margin:0 0 24px;max-width:15ch}
+.hero__role{
+  font-family:var(--display);font-size:clamp(21px,2.9vw,30px);font-weight:400;
+  line-height:1.24;letter-spacing:-.02em;max-width:24ch;margin:0 0 26px;
+}
+.hero__role em{font-style:normal;color:var(--signal)}
+.hero__lede{max-width:62ch;color:var(--ink-soft);font-size:17.5px;margin:0 0 32px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;
+  text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease, background .2s, border-color .2s, color .2s;
+}
+.btn--solid{background:var(--signal);color:#fff}
+.btn--solid:hover{transform:translateY(-2px)}
+.btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--signal);color:var(--signal);transform:translateY(-2px)}
+
+/* ============================================================
+   PAINEL DE PLANTÃO
+   ============================================================ */
+.board{padding-bottom:clamp(56px,8vw,90px)}
+.board__head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line-2);
+}
+.board__list{list-style:none;margin:0;padding:0}
+.board__row{
+  display:grid;grid-template-columns:16px minmax(0,1.05fr) minmax(0,.66fr) minmax(0,1.5fr) auto;
+  gap:18px;align-items:center;padding:13px 10px 13px 4px;
+  border-bottom:1px solid var(--line);text-decoration:none;
+  transition:background .18s ease, padding-left .18s ease;
+}
+.board__row:hover{background:var(--surface);padding-left:12px}
+.board__dot{
+  width:8px;height:8px;border-radius:50%;background:var(--live);
+  box-shadow:0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent);
+  animation:pulse 2.6s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent)}
+  70%{box-shadow:0 0 0 7px transparent}
+  100%{box-shadow:0 0 0 0 transparent}
+}
+.board__name{font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+.board__area,.board__state{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.board__desc{font-size:14.5px;color:var(--ink-soft)}
+.board__state{text-align:right;white-space:nowrap;color:var(--live)}
+.board__foot{
+  font-family:var(--mono);font-size:12.5px;color:var(--mute);
+  padding-top:16px;line-height:1.7;
+}
+.board__foot a{color:var(--signal);text-decoration:none;border-bottom:1px solid transparent}
+.board__foot a:hover{border-color:var(--signal)}
+
+@media (max-width:900px){
+  .board__row{grid-template-columns:14px 1fr auto;grid-template-areas:"dot name state" ". desc desc";gap:4px 14px;padding:14px 4px}
+  .board__dot{grid-area:dot;align-self:center}
+  .board__name{grid-area:name}
+  .board__state{grid-area:state}
+  .board__desc{grid-area:desc;font-size:13.5px}
+  .board__area{display:none}
+  .board__head span:nth-child(2){display:none}
+}
+
+/* ============================================================
+   SEÇÕES
+   ============================================================ */
+.section{padding:clamp(64px,9vw,110px) 0;border-top:1px solid var(--line)}
+.section__intro{max-width:64ch;margin-bottom:clamp(34px,5vw,56px)}
+.section__intro p{color:var(--ink-soft);margin-top:16px}
+
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.method__cell{background:var(--surface);padding:30px 26px}
+.method__cell h3{margin-bottom:10px}
+.method__cell p{font-size:15.5px;color:var(--ink-soft)}
+.method__k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:14px}
+@media (max-width:800px){.method{grid-template-columns:1fr}}
+
+/* projetos */
+.group{margin-bottom:clamp(44px,6vw,68px)}
+.group:last-child{margin-bottom:0}
+.group__head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.group__title{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.group__note{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.group__rule{flex:1 1 60px;height:1px;background:var(--line-2);min-width:40px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .25s ease, border-color .25s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.card__sector{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);background:var(--signal-bg);padding:5px 9px;border-radius:6px}
+.card h3{margin-bottom:12px}
+.card__desc{font-size:15.5px;color:var(--ink-soft);margin-bottom:20px}
+.card__tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.card__tags li{font-family:var(--mono);font-size:11.5px;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.card__links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px}
+.card__link{
+  font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--ink);
+  display:inline-flex;align-items:center;gap:7px;
+  border-bottom:1px solid var(--line-2);padding-bottom:3px;
+  transition:color .2s, border-color .2s, gap .2s;
+}
+.card__link:hover{color:var(--signal);border-color:var(--signal);gap:11px}
+.card__link svg{width:13px;height:13px;flex:none}
+
+/* card em destaque (TCC) */
+.card--feature{grid-column:1/-1;border-color:var(--line-2)}
+.card--feature .card__inner{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,48px)}
+.card--feature h3{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.card--feature .card__desc{font-size:16.5px;margin-bottom:24px}
+.feature__specs{margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr}
+.feature__specs dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:11px 18px 11px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.feature__specs dd{margin:0;font-size:14px;padding:11px 0;border-bottom:1px dashed var(--line);text-align:right}
+@media (max-width:820px){ .card--feature .card__inner{grid-template-columns:1fr} }
+
+/* lista extra */
+.more{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 24px 18px;margin-top:22px}
+.more__cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:14px 0 10px;border-bottom:1px solid var(--line-2);margin:0}
+.more ul{list-style:none;margin:0;padding:0}
+.more li{border-bottom:1px dashed var(--line)}
+.more li:last-child{border-bottom:0}
+.more a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;text-decoration:none;flex-wrap:wrap}
+.more a:hover .more__n{color:var(--signal)}
+.more__n{font-family:var(--mono);font-size:13px;transition:color .2s}
+.more__d{font-size:13.5px;color:var(--mute);text-align:right}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stack__col{background:var(--surface);padding:26px 24px}
+.stack__col h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:500;margin-bottom:14px}
+.stack__col ul{list-style:none;margin:0;padding:0}
+.stack__col li{font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.stack__col li:last-child{border-bottom:0}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,60px);align-items:start}
+.about__text p{color:var(--ink-soft);font-size:16.5px}
+.ficha{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:8px 22px 14px}
+.ficha__cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:14px 0 10px;border-bottom:1px solid var(--line-2);margin:0}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.ficha dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:12px 16px 12px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.ficha dd{margin:0;font-size:14.5px;padding:12px 0;border-bottom:1px dashed var(--line);text-align:right}
+.ficha dt:last-of-type,.ficha dd:last-of-type{border-bottom:0}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* contato */
+.contact h2{max-width:16ch;margin-bottom:20px}
+.contact__lede{max-width:56ch;color:var(--ink-soft);font-size:17.5px;margin-bottom:34px}
+.contact__links{display:flex;flex-wrap:wrap;gap:12px}
+
+.footer{border-top:1px solid var(--line);padding:26px 0 40px}
+.footer__in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+.reveal.is-in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#topo">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h5l2.5-7 4 13 3-9 2 3h7"/></svg>
+      </span>
+      <span>Emannuel Oliveira</span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#stack">Stack</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="nav__cta">Contato</a>
+      <button class="toggle" id="tema" type="button" aria-live="polite">Plantão noturno</button>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero__loc">Palmas · Tocantins · Brasil</p>
+      <h1>Emannuel Oliveira Pedreira</h1>
+      <p class="hero__role">Eu construo os sistemas que <em>uma operação de saúde usa todo dia</em>.</p>
+      <p class="hero__lede">
+        Analista de TI e desenvolvedor. Trabalho dentro de uma operação de home care com unidades em
+        quatro cidades do Tocantins: levanto o problema com quem vive a rotina, escrevo o sistema,
+        coloco no ar e continuo respondendo por ele depois. Fora do expediente, o interesse vira RAG,
+        lógica fuzzy e algoritmos genéticos.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#projetos">Ver os projetos</a>
+        <a class="btn btn--ghost" href="https://github.com/emannuelop" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/emannuel-oliveira-pedreira/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAINEL ================= -->
+  <section class="board" aria-labelledby="board-t">
+    <div class="wrap">
+      <div class="board__head">
+        <span id="board-t">Sistemas no ar</span>
+        <span>Setor atendido</span>
+        <span>Situação</span>
+      </div>
+      <ul class="board__list">
+
+        <li><a class="board__row" href="#medishift">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">MediShift Plantão</span>
+          <span class="board__area">Enfermagem</span>
+          <span class="board__desc">Passagem de plantão clínica com escore NEWS2</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#fleet">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">NovaCore Fleet</span>
+          <span class="board__area">Logística</span>
+          <span class="board__desc">Frota: viagens, reservas, manutenção e abastecimento</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#ops">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">NovaCore Ops</span>
+          <span class="board__area">Operações</span>
+          <span class="board__desc">Demandas entre setores em quadro Kanban</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#itsolutions">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">NovaCore IT Solutions</span>
+          <span class="board__area">TI</span>
+          <span class="board__desc">Chamados, inventário de equipamentos e aprovações</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#smartrooms">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">SmartRooms</span>
+          <span class="board__area">Administrativo</span>
+          <span class="board__desc">Reserva de salas e agenda compartilhada</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#cleanops">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">CleanOps Pro</span>
+          <span class="board__area">Higienização</span>
+          <span class="board__desc">Escalas, checklists e registro de limpeza</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#bi">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">BI Gerencial</span>
+          <span class="board__area">Diretoria</span>
+          <span class="board__desc">Indicadores assistenciais, operacionais e de faturamento</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+        <li><a class="board__row" href="#tabelas">
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__name">Tabelas de materiais e medicamentos</span>
+          <span class="board__area">Auditoria</span>
+          <span class="board__desc">Consulta de preços por plano — três bases distintas</span>
+          <span class="board__state">em produção</span>
+        </a></li>
+
+      </ul>
+      <p class="board__foot">
+        Tudo nesta lista está em uso hoje. Mais abaixo: o <a href="#tcc">TCC</a>, os projetos de IA e
+        dados e a parte de back-end e formação.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MÉTODO ================= -->
+  <section class="section" id="metodo">
+    <div class="wrap">
+      <div class="section__intro reveal">
+        <p class="eyebrow">Como eu trabalho</p>
+        <h2>Sistema bom é o que a equipe abre sem reclamar.</h2>
+        <p>
+          Estar dentro da operação muda o jeito de construir. Eu não recebo um requisito pronto: eu
+          vejo a planilha que travou, a passagem de plantão que se perdeu no WhatsApp, o carro que
+          saiu sem registro. É daí que sai o escopo.
+        </p>
+      </div>
+      <div class="method reveal">
+        <div class="method__cell">
+          <span class="method__k">Começo pela rotina</span>
+          <h3>Acompanho antes de codar</h3>
+          <p>Sento com quem executa, entendo o caminho atual do papel e do WhatsApp, e só então decido o que vira tela. Recurso que ninguém pediu é recurso que ninguém usa.</p>
+        </div>
+        <div class="method__cell">
+          <span class="method__k">Entrego em ciclo curto</span>
+          <h3>Versão no ar em semanas</h3>
+          <p>Primeiro a versão mínima com o fluxo principal funcionando. Depois ajusto com o retorno de quem está usando de verdade, unidade por unidade.</p>
+        </div>
+        <div class="method__cell">
+          <span class="method__k">Respondo pelo depois</span>
+          <h3>Cuido do que já está no ar</h3>
+          <p>Regras de acesso, backup, dado sensível protegido e trilha de auditoria. Em saúde, LGPD e acreditação não são bônus — são requisito de entrada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETOS ================= -->
+  <section class="section" id="projetos">
+    <div class="wrap">
+      <div class="section__intro reveal">
+        <p class="eyebrow">Projetos</p>
+        <h2>O que eu construí, do plantão ao RAG.</h2>
+        <p>
+          Alguns nomes das aplicações de trabalho são fictícios — os originais são internos e ficam
+          dentro da empresa. O funcionamento e a stack descritos são reais.
+        </p>
+      </div>
+
+      <!-- Grupo 1 -->
+      <div class="group reveal">
+        <div class="group__head">
+          <span class="group__title">Aplicações web em produção</span>
+          <span class="group__rule"></span>
+          <span class="group__note">React · TypeScript · Vite · Tailwind · Firebase</span>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="medishift">
+            <div class="card__top"><span class="card__sector">Enfermagem</span></div>
+            <h3>MediShift Plantão</h3>
+            <p class="card__desc">
+              Passagem de plantão clínica entre turnos. Registro estruturado por paciente, histórico
+              das ocorrências e cálculo do escore NEWS2 com os sete parâmetros, escala 2 de SpO₂ e
+              alerta automático quando um parâmetro isolado pontua 3.
+            </p>
+            <ul class="card__tags"><li>React</li><li>TypeScript</li><li>Firebase Auth</li><li>Firestore</li><li>NEWS2</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://medishift-plantao-alpha.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="fleet">
+            <div class="card__top"><span class="card__sector">Logística</span></div>
+            <h3>NovaCore Fleet</h3>
+            <p class="card__desc">
+              Gestão completa de frota: registro de viagens, reserva de veículos, manutenções,
+              abastecimento, higienização e ocorrências. Painel analítico de custo e uso por veículo,
+              com acesso separado por perfil.
+            </p>
+            <ul class="card__tags"><li>React 19</li><li>TypeScript</li><li>Recharts</li><li>Firestore</li><li>Perfis de acesso</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://nova-core-fleet.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="ops">
+            <div class="card__top"><span class="card__sector">Operações</span></div>
+            <h3>NovaCore Ops</h3>
+            <p class="card__desc">
+              Controle das demandas que circulam entre setores. Quadro Kanban de três estágios —
+              pendente, em execução e concluída — com responsável, prazo e histórico de cada
+              solicitação.
+            </p>
+            <ul class="card__tags"><li>React</li><li>Firebase</li><li>Kanban</li><li>Tempo real</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://nova-core-ops.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="itsolutions">
+            <div class="card__top"><span class="card__sector">TI</span></div>
+            <h3>NovaCore IT Solutions</h3>
+            <p class="card__desc">
+              Central de chamados e inventário de equipamentos. Três perfis (usuário, administrador e
+              aprovador), fluxo de aprovação com assinatura, quadro Kanban dos chamados e dashboard de
+              indicadores por status, prioridade e categoria.
+            </p>
+            <ul class="card__tags"><li>React</li><li>TypeScript</li><li>Recharts</li><li>Firestore Rules</li><li>Inventário</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://nova-core-it-solutions.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="smartrooms">
+            <div class="card__top"><span class="card__sector">Administrativo</span></div>
+            <h3>SmartRooms</h3>
+            <p class="card__desc">
+              Reserva de salas de reunião e treinamento. Agenda compartilhada, bloqueio de horário
+              conflitante e visão por unidade — resolve o conflito de agenda que antes vivia em grupo
+              de mensagem.
+            </p>
+            <ul class="card__tags"><li>React</li><li>Firebase</li><li>Agenda</li><li>Multiunidade</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://smart-rooms.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="cleanops">
+            <div class="card__top"><span class="card__sector">Higienização</span></div>
+            <h3>CleanOps Pro</h3>
+            <p class="card__desc">
+              Controle das rotinas de limpeza e higienização. Checklists por ambiente, registro de
+              execução com data e responsável, e relatório de conformidade para apresentar em auditoria.
+            </p>
+            <ul class="card__tags"><li>React</li><li>Firebase</li><li>Checklists</li><li>Relatórios</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://clean-ops-pro.vercel.app/" target="_blank" rel="noopener">Abrir aplicação
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Grupo 2 -->
+      <div class="group reveal">
+        <div class="group__head">
+          <span class="group__title">Dashboards e consultas</span>
+          <span class="group__rule"></span>
+          <span class="group__note">Google Apps Script · Google Sheets</span>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="bi">
+            <div class="card__top"><span class="card__sector">Diretoria</span></div>
+            <h3>BI Gerencial</h3>
+            <p class="card__desc">
+              Painel de indicadores construído sobre Google Sheets: volume de pacientes, distribuição
+              por cidade e status, faturamento e métricas operacionais. Os filtros de período se
+              propagam para todos os gráficos e KPIs da tela.
+            </p>
+            <ul class="card__tags"><li>Apps Script</li><li>Google Sheets</li><li>HTML Service</li><li>KPIs</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://script.google.com/macros/s/AKfycbxutEoeNezTcGZjvtAbZeHmgs1a598seIhJNoM8mJSZiFvzOkxWWffySsFatDqISRr1tA/exec" target="_blank" rel="noopener">Abrir painel
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="tabelas">
+            <div class="card__top"><span class="card__sector">Auditoria</span></div>
+            <h3>Tabela de materiais e medicamentos</h3>
+            <p class="card__desc">
+              Consulta de preços de materiais e medicamentos por plano de saúde. Base com dezenas de
+              milhares de linhas, busca com normalização de acentos, tabela compacta e painel de
+              detalhe ao clicar no item. Três instâncias, uma para cada plano.
+            </p>
+            <ul class="card__tags"><li>Apps Script</li><li>Busca normalizada</li><li>Alto volume</li><li>Faturamento</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://script.google.com/macros/s/AKfycbwDPDCrWb__IcnB3yar4YGQwIpY29iQBgLuLdSwlenLFA_FUKasp6Ynvy-a1OUIzIUnRQ/exec" target="_blank" rel="noopener">Plano X
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+              <a class="card__link" href="https://script.google.com/macros/s/AKfycbz5Hu1A6fIVIQTEIvn8il-lcuEOlzXjKhkYi5tx4P3xYs1xGj7fAm5FoNpa01S7JHR9/exec" target="_blank" rel="noopener">Plano Y
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+              <a class="card__link" href="https://script.google.com/macros/s/AKfycbyweBiRe7OVXHgO4zNLkHNu-owKdrGss1gE4YgCMq_aOPeKzCL_If-JaVwMhGXa84o3/exec" target="_blank" rel="noopener">Plano Z
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Grupo 3 -->
+      <div class="group reveal">
+        <div class="group__head">
+          <span class="group__title">IA, dados e algoritmos</span>
+          <span class="group__rule"></span>
+          <span class="group__note">Python · RAG · Lógica fuzzy · Computação evolutiva</span>
+        </div>
+        <div class="cards">
+
+          <article class="card card--feature" id="tcc">
+            <div class="card__inner">
+              <div>
+                <div class="card__top"><span class="card__sector">Trabalho de conclusão de curso</span></div>
+                <h3>Digital Transformation Chatbot</h3>
+                <p class="card__desc">
+                  Chatbot para apoiar jornadas de transformação digital no setor público. Os documentos
+                  passam por extração, são vetorizados e indexados com FAISS, e o modelo responde a
+                  partir dos trechos recuperados — arquitetura RAG com o LLM rodando localmente, sem
+                  enviar o conteúdo para fora. A API de ingestão sobe em Docker e a interface é uma
+                  aplicação Streamlit.
+                </p>
+                <ul class="card__tags"><li>Python</li><li>RAG</li><li>FAISS</li><li>Streamlit</li><li>Docker</li><li>SQLite</li></ul>
+                <div class="card__links">
+                  <a class="card__link" href="https://github.com/emannuelop/DigitalTransformationChatbot" target="_blank" rel="noopener">Ver o repositório
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+                </div>
+              </div>
+              <div>
+                <dl class="feature__specs">
+                  <dt>Arquitetura</dt><dd>RAG — recuperação e geração</dd>
+                  <dt>Índice vetorial</dt><dd>FAISS</dd>
+                  <dt>Modelo</dt><dd>ibm/granite-4-h-tiny</dd>
+                  <dt>Execução do LLM</dt><dd>Local, via LM Studio</dd>
+                  <dt>Ingestão</dt><dd>API em contêiner Docker</dd>
+                  <dt>Persistência</dt><dd>SQLite</dd>
+                  <dt>Interface</dt><dd>Streamlit</dd>
+                  <dt>Domínio</dt><dd>Setor público</dd>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="risco">
+            <div class="card__top"><span class="card__sector">Lógica fuzzy</span></div>
+            <h3>Análise de risco bancário</h3>
+            <p class="card__desc">
+              Calcula o risco de crédito de um cliente a partir de histórico de crédito, renda mensal,
+              dívida atual e idade. As entradas passam por funções de pertinência e um conjunto de
+              regras fuzzy, e o resultado sai como percentual classificado em baixo, moderado ou alto.
+            </p>
+            <ul class="card__tags"><li>Python</li><li>scikit-fuzzy</li><li>NumPy</li><li>Tkinter</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://github.com/emannuelop/BankRiskAnalysisSystem" target="_blank" rel="noopener">Ver no GitHub
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="genetico">
+            <div class="card__top"><span class="card__sector">Computação evolutiva</span></div>
+            <h3>Algoritmo genético</h3>
+            <p class="card__desc">
+              Implementação de algoritmo genético em Python — seleção, cruzamento e mutação — com uma
+              aplicação que resolve tabuleiros de Sudoku tratando cada solução candidata como um
+              indivíduo da população.
+            </p>
+            <ul class="card__tags"><li>Python</li><li>Otimização</li><li>Sudoku</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://github.com/emannuelop/GeneticAlgorithm" target="_blank" rel="noopener">Ver no GitHub
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="gas">
+            <div class="card__top"><span class="card__sector">Machine learning</span></div>
+            <h3>Previsão do preço do gás</h3>
+            <p class="card__desc">
+              Notebook que estima o valor do gás a partir de uma base de dados pública. Percorre
+              análise exploratória, tratamento dos dados, treino do modelo de regressão e avaliação do
+              resultado.
+            </p>
+            <ul class="card__tags"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>Google Colab</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://colab.research.google.com/drive/1GB3z-liike2kMF21RcRcvUtskSsxEUMW?usp=sharing" target="_blank" rel="noopener">Abrir notebook
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Grupo 4 -->
+      <div class="group reveal">
+        <div class="group__head">
+          <span class="group__title">Back-end, mobile e formação</span>
+          <span class="group__rule"></span>
+          <span class="group__note">Java · C# · Dart · Docker · UNITINS</span>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="biblioteca">
+            <div class="card__top"><span class="card__sector">Mesmo domínio, três stacks</span></div>
+            <h3>Sistema de gestão de biblioteca</h3>
+            <p class="card__desc">
+              O mesmo sistema — acervo, empréstimos e perfis de administrador, funcionário e cliente —
+              implementado três vezes em stacks diferentes ao longo da graduação. Todos sobem em Docker
+              Compose e os dois em Java expõem os CRUDs via Swagger. Comparar as três foi a melhor
+              forma que achei de entender o que cada framework resolve.
+            </p>
+            <ul class="card__tags"><li>Java 21</li><li>Spring Boot</li><li>Micronaut</li><li>C# .NET</li><li>Angular</li><li>PostgreSQL</li><li>MySQL</li><li>Docker</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://github.com/emannuelop/LibraySpring" target="_blank" rel="noopener">Spring Boot
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+              <a class="card__link" href="https://github.com/emannuelop/LibrayMicronaut" target="_blank" rel="noopener">Micronaut
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+              <a class="card__link" href="https://github.com/emannuelop/LibraryC" target="_blank" rel="noopener">.NET + Angular
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="mobile">
+            <div class="card__top"><span class="card__sector">Mobile</span></div>
+            <h3>App acadêmico em Flutter</h3>
+            <p class="card__desc">
+              Aplicativo mobile em Dart e Flutter para a disciplina de Programação para Dispositivos
+              Móveis: autenticação por CPF, consumo de API REST e listagem de disciplinas, com a
+              interface montada em componentes reaproveitáveis.
+            </p>
+            <ul class="card__tags"><li>Dart</li><li>Flutter</li><li>API REST</li><li>POO</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://github.com/emannuelop/DispositivosMoveisA2" target="_blank" rel="noopener">Ver no GitHub
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="racao">
+            <div class="card__top"><span class="card__sector">Back-end</span></div>
+            <h3>Cadastro de ração animal</h3>
+            <p class="card__desc">
+              CRUD completo com back-end em Quarkus e front-end em Angular — o exercício de montar a
+              API e a interface separadas, cada uma com seu próprio ciclo de build.
+            </p>
+            <ul class="card__tags"><li>Quarkus</li><li>Angular</li><li>Java</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://github.com/emannuelop/Registration-of-animal-feed" target="_blank" rel="noopener">Ver no GitHub
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="card" id="saude-emocional">
+            <div class="card__top"><span class="card__sector">Front-end</span></div>
+            <h3>Site sobre saúde emocional</h3>
+            <p class="card__desc">
+              Site informativo sobre saúde emocional voltado a estudantes universitários. Publicado no
+              GitHub Pages e no ar até hoje — foi onde eu aprendi a fechar um projeto e colocar no ar.
+            </p>
+            <ul class="card__tags"><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+            <div class="card__links">
+              <a class="card__link" href="https://emannuelop.github.io/Emotional-health-website/" target="_blank" rel="noopener">Abrir site
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+              <a class="card__link" href="https://github.com/emannuelop/Emotional-health-website" target="_blank" rel="noopener">Código
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3L3.5 12.5"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="more">
+          <p class="more__cap">Também no GitHub</p>
+          <ul>
+            <li><a href="https://github.com/emannuelop/Data-structure-java" target="_blank" rel="noopener"><span class="more__n">Data-structure-java</span><span class="more__d">Estruturas de dados em Java</span></a></li>
+            <li><a href="https://github.com/emannuelop/JavaPets-eCommerce" target="_blank" rel="noopener"><span class="more__n">JavaPets-eCommerce</span><span class="more__d">Loja virtual de produtos para pets</span></a></li>
+            <li><a href="https://github.com/emannuelop/JavaCoffee-eCommerce" target="_blank" rel="noopener"><span class="more__n">JavaCoffee-eCommerce</span><span class="more__d">Loja virtual de café</span></a></li>
+            <li><a href="https://github.com/emannuelop/Alura-java-immersion" target="_blank" rel="noopener"><span class="more__n">Alura-java-immersion</span><span class="more__d">Projeto da imersão Java da Alura</span></a></li>
+            <li><a href="https://github.com/emannuelop/Minefield-swing-java" target="_blank" rel="noopener"><span class="more__n">Minefield-swing-java</span><span class="more__d">Campo minado em Java Swing</span></a></li>
+            <li><a href="https://github.com/emannuelop?tab=repositories" target="_blank" rel="noopener"><span class="more__n">32 repositórios públicos</span><span class="more__d">Ver o perfil completo no GitHub &rarr;</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section__intro reveal">
+        <p class="eyebrow">Stack</p>
+        <h2>Ferramentas que eu uso com frequência.</h2>
+        <p>No trabalho, escolhas feitas para entregar rápido e manter sozinho depois. Na formação e nos estudos, a chance de sair do confortável e testar outra stack.</p>
+      </div>
+      <div class="stack reveal">
+        <div class="stack__col">
+          <h3>Front-end</h3>
+          <ul><li>React</li><li>TypeScript</li><li>Vite</li><li>TailwindCSS</li><li>Angular</li><li>Material UI</li><li>Recharts</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>Back-end</h3>
+          <ul><li>Java 21</li><li>Spring Boot</li><li>Micronaut</li><li>Quarkus</li><li>C# e .NET</li><li>Node.js</li><li>Swagger / OpenAPI</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>Dados</h3>
+          <ul><li>Cloud Firestore</li><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>SQLite</li><li>Sheets e Apps Script</li><li>Excel avançado</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>IA e Python</h3>
+          <ul><li>Python</li><li>RAG e FAISS</li><li>LM Studio (LLM local)</li><li>Streamlit</li><li>Pandas e NumPy</li><li>scikit-learn</li><li>scikit-fuzzy</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>Mobile</h3>
+          <ul><li>Dart</li><li>Flutter</li><li>Android</li><li>Consumo de API REST</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>Infra e operação</h3>
+          <ul><li>Docker e Compose</li><li>Vercel</li><li>Firebase Hosting</li><li>GitHub e Pages</li><li>Git</li><li>Suporte remoto</li><li>Infra multiunidade</li></ul>
+        </div>
+        <div class="stack__col">
+          <h3>Governança</h3>
+          <ul><li>LGPD</li><li>Acreditação ONA</li><li>Política de segurança</li><li>Plano de contingência</li><li>Rotina de backup</li><li>Acesso por perfil</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE ================= -->
+  <section class="section" id="sobre">
+    <div class="wrap">
+      <div class="about">
+        <div class="about__text reveal">
+          <p class="eyebrow">Sobre</p>
+          <h2 style="margin-bottom:22px">TI de dentro da operação, não de fora dela.</h2>
+          <p>
+            Sou de Palmas e atuo em tecnologia da informação numa empresa de saúde domiciliar com
+            unidades em quatro cidades do Tocantins. O trabalho tem dois lados que se alimentam:
+            manter a infraestrutura e o suporte funcionando, e transformar processo manual em sistema.
+          </p>
+          <p>
+            Esse contexto me obrigou a aprender coisas que raramente aparecem num portfólio de
+            desenvolvedor — o que a acreditação ONA cobra de um setor de TI, o que a LGPD exige de
+            quem guarda dado de paciente, como um plano de contingência é testado de verdade. Hoje
+            isso entra no projeto desde o começo, não como remendo no fim.
+          </p>
+          <p>
+            <!-- EDITE: confirme o nome do curso -->
+            Na graduação em Sistemas de Informação na UNITINS, o caminho passou por Java, C#, Angular
+            e Flutter antes de chegar ao TCC: um chatbot com arquitetura RAG e modelo executado
+            localmente para apoiar a transformação digital no setor público. É o projeto de que mais
+            gosto, porque juntou as duas coisas — recuperação de informação de verdade e uma interface
+            que alguém consegue usar.
+          </p>
+          <p>
+            Meu ciclo de trabalho é curto e direto: conversa com o setor, protótipo, versão no ar,
+            ajuste com o retorno de quem usa. Sistema que não sobrevive ao segundo mês de uso não
+            resolveu o problema.
+          </p>
+        </div>
+
+        <aside class="ficha reveal">
+          <p class="ficha__cap">Ficha técnica</p>
+          <dl>
+            <dt>Base</dt><dd>Palmas · TO</dd>
+            <dt>Atuação</dt><dd>TI e desenvolvimento</dd>
+            <dt>Setor</dt><dd>Saúde domiciliar</dd>
+            <!-- EDITE: confirme curso e ano de conclusão -->
+            <dt>Formação</dt><dd>Sistemas de Informação · UNITINS</dd>
+            <dt>TCC</dt><dd>Chatbot com RAG</dd>
+            <dt>Unidades atendidas</dt><dd>4 cidades</dd>
+            <dt>Sistemas em produção</dt><dd>8</dd>
+            <dt>Repositórios públicos</dt><dd>32</dd>
+            <dt>Stack principal</dt><dd>React · TS · Firebase</dd>
+            <dt>Idiomas</dt><dd>Português · Inglês técnico</dd>
+            <!-- EDITE: ajuste conforme sua situação -->
+            <dt>Disponibilidade</dt><dd>Aberto a conversar</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATO ================= -->
+  <section class="section contact" id="contato">
+    <div class="wrap">
+      <p class="eyebrow reveal">Contato</p>
+      <h2 class="reveal">Tem um processo que já não cabe na planilha?</h2>
+      <p class="contact__lede reveal">
+        É exatamente esse o tipo de problema que eu gosto de resolver. Me chame para conversar sobre
+        o processo — não precisa vir com a solução pronta.
+      </p>
+      <div class="contact__links reveal">
+        <!-- EDITE: coloque seu e-mail -->
+        <a class="btn btn--solid" href="mailto:seu.email@exemplo.com">Enviar e-mail</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/emannuel-oliveira-pedreira/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/emannuelop" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="https://linktr.ee/emannuel.op" target="_blank" rel="noopener">Linktree</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>© <span id="ano">2026</span> Emannuel Oliveira Pedreira</span>
+    <span>Feito com HTML, CSS e um pouco de JavaScript · publicado no GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Tema: dia / plantão noturno */
+  var raiz = document.documentElement;
+  var botao = document.getElementById("tema");
+  function aplicar(tema){
+    raiz.setAttribute("data-theme", tema);
+    botao.textContent = tema === "noturno" ? "Modo dia" : "Plantão noturno";
+    botao.setAttribute("aria-label", tema === "noturno" ? "Voltar para o modo dia" : "Ativar o modo plantão noturno");
+  }
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) aplicar("noturno");
+  botao.addEventListener("click", function(){
+    aplicar(raiz.getAttribute("data-theme") === "noturno" ? "dia" : "noturno");
+  });
+
+  /* Ano no rodapé */
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* Revelação no scroll */
+  var alvos = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    alvos.forEach(function(el){ el.classList.add("is-in"); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("is-in"); obs.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+  alvos.forEach(function(el){ obs.observe(el); });
+})();
+</script>
+</body>
+</html>
